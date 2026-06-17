@@ -1,0 +1,2 @@
+"""RecruitRank AI backend package."""
+

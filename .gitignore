@@ -1,0 +1,61 @@
+# Dependencies and generated frontend assets
+node_modules/
+.next/
+out/
+dist/
+build/
+
+# Environment and secrets
+.env
+.env.local
+.env.production
+.env.development
+*.pem
+*.key
+*service*account*.json
+
+# Python generated files
+__pycache__/
+**/__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Databases, caches, and logs
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+.cache/
+logs/
+
+# Large/raw challenge data
+backend/data/candidates.jsonl
+backend/data/candidates.jsonl.gz
+backend/data/*.jsonl
+backend/data/raw/
+backend/data/*.docx
+backend/data/*.pdf
+
+# Generated outputs. Keep only safe submission/demo artifacts.
+backend/outputs/raw/
+backend/outputs/debug/
+backend/outputs/*.tmp
+backend/outputs/*.db
+backend/outputs/*.sqlite
+backend/outputs/*.sqlite3
+backend/outputs/*.sqlite3-*
+backend/outputs/*.csv
+backend/outputs/*.json
+!backend/outputs/team_xxx.csv
+!backend/outputs/score_breakdown.json
+!frontend/public/data/ranking_latest.json
+!frontend/public/data/candidate_stats.json
+!frontend/public/data/top_100.csv
+!frontend/public/data/methodology.json
+
+# OS junk
+.DS_Store

@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      RECRUITRANK_DATA_DIR: /app/backend/data
+      RECRUITRANK_OUTPUT_DIR: /app/backend/outputs
+      RECRUITRANK_TEAM_ID: team_xxx
+    volumes:
+      - ./backend/data:/app/backend/data
+      - ./backend/outputs:/app/backend/outputs
+
+  frontend:
+    image: node:22-slim
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --hostname 0.0.0.0"
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    volumes:
+      - ./frontend:/app
+    depends_on:
+      - backend
+
